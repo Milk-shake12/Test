@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Escolar • SMA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login" class="login-wrapper">
+    <div class="card" style="width:min(480px,95vw)">
+      <div class="row between"><span class="logo">Centro Escolar - Painel Administrativo</span><span class="badge">v1.0</span></div>
+      <p class="muted">Acesse com seu e-mail e senha. Primeiro acesso: <code>admin@escola</code> / <code>123</code></p>
+      <form id="loginForm" class="grid" onsubmit="return false;">
+        <label>Email<input class="input" id="loginEmail" autocomplete="username" placeholder="seu@email"/></label>
+        <label>Senha<input class="input" id="loginPass" type="password" autocomplete="current-password"/></label>
+        <div class="row between">
+          <button class="btn primary" id="btnLogin">Entrar</button>
+          <button class="btn ghost" id="btnSeed">Recriar dados de exemplo</button>
+        </div>
+      </form>
+      <p class="muted" style="margin-top:8px">Caso não tenha acesso procure a secretária da escola.</p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="hidden">
+    <header>
+      <div class="container row between">
+        <div class="row" style="gap:12px">
+          <div class="brand">Centro Escolar</div>
+          <div id="schoolName" class="pill">Escola Estadual</div>
+          <div id="userRolePill" class="pill">—</div>
+        </div>
+        <nav id="topNav"></nav>
+        <div class="row" style="gap:8px">
+          <button class="btn" id="btnExport">Exportar</button>
+          <label class="btn">Importar <input id="importFile" type="file" accept="application/json" class="sr-only"/></label>
+          <button class="btn danger" id="btnLogout">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container grid grid-3" style="margin-top:16px">
+      <!-- Sidebar quick actions -->
+      <section class="card" id="quickActions">
+        <h3>Atalhos</h3>
+        <div class="grid">
+          <button class="btn" data-open="viewBiblioteca">📚 Registrar Empréstimo</button>
+          <button class="btn" data-open="viewChamada">📝 Fazer Chamada</button>
+          <button class="btn" data-open="viewProtocolos">🗂️ Novo Protocolo</button>
+          <button class="btn" data-open="viewLicencas">🧾 Registrar Licença</button>
+        </div>
+      </section>
+
+      <!-- KPIs -->
+      <section class="card" style="grid-column:span 2">
+        <h3>Painel</h3>
+        <div class="grid grid-4" id="kpis"></div>
+      </section>
+
+      <!-- Views -->
+      <section class="card" style="grid-column:1/-1">
+        <div class="row between wrap">
+          <h3 id="viewTitle">Visão</h3>
+          <div id="viewActions" class="row wrap"></div>
+        </div>
+        <div id="viewBody" style="margin-top:10px"></div>
+      </section>
+    </main>
+    <div class="footer">Centro Escolar • Versão 1.0</div>
+  </section>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
